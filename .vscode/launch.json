@@ -1,0 +1,83 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Play",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "program": "${input:godotPath}",
+            "args": [
+                "--path",
+                "${workspaceRoot}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "stopAtEntry": false,
+        },
+        {
+            "name": "Play Scene",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "build",
+            "program": "${input:godotPath}",
+            "args": [
+                "--path",
+                "${workspaceRoot}",
+                "${input:scenePath}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "stopAtEntry": false,
+        },
+        {
+            "name": "Attach",
+            "type": "coreclr",
+            "request": "attach"
+        },
+        {
+            "name": "Play w/o Build",
+            "type": "coreclr",
+            "request": "launch",
+            "program": "${input:godotPath}",
+            "args": [
+                "--path",
+                "${workspaceRoot}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "stopAtEntry": false,
+        },
+        {
+            "name": "Play Scene w/o Build",
+            "type": "coreclr",
+            "request": "launch",
+            "program": "${input:godotPath}",
+            "args": [
+                "--path",
+                "${workspaceRoot}",
+                "${input:scenePath}"
+            ],
+            "cwd": "${workspaceFolder}",
+            "stopAtEntry": false,
+        },
+    ],
+    "inputs": [
+        {
+            "id": "godotPath",
+            "type": "command",
+            "command": "extension.commandvariable.config.expression",
+            "args": {
+                "configVariable": "godot.path",
+                "expression": "content"
+            }
+        },
+        {
+            "id": "scenePath",
+            "type": "command",
+            "command": "extension.commandvariable.promptStringRemember",
+            "args": {
+                "key": "launch.scenePath",
+                "description": "Input the path of the scene you want to play.",
+                "default": "res://"
+            }
+        }
+    ]
+}
